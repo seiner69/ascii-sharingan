@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黑炎 · ASCII Sharingan</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{color-scheme:dark;background:#040406;color:#eee9e1;font:14px/1.5 system-ui,sans-serif}
+    body{margin:0;min-height:100svh;display:grid;place-items:center}
+    main{width:min(100%,calc((100svh - 112px)*16/9));max-width:1920px}
+    header,footer{display:flex;align-items:center;gap:1rem;padding:8px 16px}
+    header{justify-content:space-between;font-size:13px;color:#bbb6b3;letter-spacing:.07em}
+    a{color:inherit;text-underline-offset:4px}
+    canvas{width:100%;aspect-ratio:16/9;display:block;cursor:pointer;object-fit:contain}
+    canvas:fullscreen{background:#040406}
+    button{padding:8px 0;border:0;background:none;color:#efece8;cursor:pointer;white-space:nowrap}
+    button:hover,a:hover{color:#ff6558}
+    :focus-visible{outline:2px solid #b4a0df;outline-offset:4px}
+    input{margin:0;min-width:40px;flex:1;accent-color:#df352e;cursor:pointer}
+    output{font:13px ui-monospace,monospace;color:#ccc7c0;white-space:nowrap}
+    #error{margin:0 16px;color:#ff9086}
+    @media(max-width:560px){footer{gap:10px} header,footer{padding-inline:10px}output{font-size:11px}}
+    @media(max-height:340px){header{display:none}main{width:min(100%,calc((100svh - 56px)*16/9))}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><span>黑炎 &nbsp; / &nbsp; 112 BPM</span><a href="../eye/index.html">交互图鉴 ↗</a></header>
+    <canvas id="film" width="1920" height="1080" aria-label="写轮眼演化，单击或按空格播放"></canvas>
+    <footer>
+      <button id="play" disabled>播放</button>
+      <input type="range" id="scrub" value="0" min="0" max="1080" step="1" aria-label="进度（帧）" disabled>
+      <output id="time">00:00 / 00:36</output>
+      <button id="full">全屏</button>
+    </footer>
+    <p id="error" role="alert" hidden></p>
+  </main>
+  <script src="assets/eye.js"></script>
+  <script src="assets/type.js"></script>
+  <script src="assets/black-fire.js"></script>
+  <script src="assets/dialogue.js"></script>
+  <script src="assets/inserts.js"></script>
+  <script src="assets/film.js"></script>
+  <script src="assets/player.js"></script>
+</body>
+</html>
